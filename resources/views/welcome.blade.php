@@ -488,6 +488,92 @@
             box-shadow: 0 18px 48px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.18);
         }
 
+        .cv-dropdown {
+            position: relative;
+            display: inline-flex;
+        }
+
+        .cv-toggle {
+            gap: 9px;
+        }
+
+        .cv-toggle::after {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-right: 2px solid currentColor;
+            border-bottom: 2px solid currentColor;
+            transform: translateY(-2px) rotate(45deg);
+            transition: transform 180ms ease;
+        }
+
+        .cv-dropdown.is-open .cv-toggle::after,
+        .cv-dropdown:hover .cv-toggle::after,
+        .cv-dropdown:focus-within .cv-toggle::after {
+            transform: translateY(2px) rotate(225deg);
+        }
+
+        .cv-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            z-index: 20;
+            display: grid;
+            min-width: 238px;
+            padding: 8px;
+            border: 1px solid color-mix(in srgb, var(--line) 74%, white 12%);
+            border-radius: 18px;
+            background:
+                linear-gradient(180deg, color-mix(in srgb, var(--surface-strong) 92%, #10131d 16%), color-mix(in srgb, var(--surface) 78%, #10131d 22%));
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(22px) saturate(130%);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px) scale(0.98);
+            transform-origin: top left;
+            transition: opacity 180ms ease, transform 180ms ease;
+        }
+
+        .cv-dropdown.is-open .cv-menu,
+        .cv-dropdown:hover .cv-menu,
+        .cv-dropdown:focus-within .cv-menu {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+        }
+
+        .cv-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            min-height: 44px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 0.92rem;
+            font-weight: 700;
+            transition: background 180ms ease, transform 180ms ease;
+        }
+
+        .cv-option:not(.is-disabled):hover {
+            background: color-mix(in srgb, var(--primary) 16%, transparent);
+            transform: translateY(-1px);
+        }
+
+        .cv-option.is-disabled {
+            color: var(--muted);
+            cursor: not-allowed;
+            opacity: 0.68;
+        }
+
+        .cv-status {
+            white-space: nowrap;
+            color: var(--primary-strong);
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
         .hero-visual {
             position: relative;
             min-height: 500px;
@@ -711,27 +797,51 @@
                 linear-gradient(145deg, color-mix(in srgb, var(--surface-strong) 78%, transparent), color-mix(in srgb, var(--surface) 44%, transparent));
         }
 
+        .project-thumb img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.01);
+            transition: transform 320ms ease, filter 320ms ease;
+        }
+
         .project-thumb::before {
             content: "";
             position: absolute;
-            inset: 18px;
-            border: 1px solid color-mix(in srgb, var(--secondary) 18%, transparent);
+            inset: 0;
+            z-index: 1;
+            background:
+                linear-gradient(180deg, rgba(16, 19, 29, 0.06), rgba(16, 19, 29, 0.62)),
+                linear-gradient(135deg, color-mix(in srgb, var(--primary) 16%, transparent), transparent 42%, color-mix(in srgb, var(--secondary) 14%, transparent));
+            pointer-events: none;
+        }
+
+        .project-thumb::after {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            z-index: 1;
+            border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 14px;
-            background-image:
-                linear-gradient(color-mix(in srgb, var(--primary) 11%, transparent) 1px, transparent 1px),
-                linear-gradient(90deg, color-mix(in srgb, var(--secondary) 11%, transparent) 1px, transparent 1px);
-            background-size: 22px 22px;
-            opacity: 0.64;
+            pointer-events: none;
+        }
+
+        .project-card:hover .project-thumb img {
+            filter: saturate(1.08) contrast(1.04);
+            transform: scale(1.05);
         }
 
         .project-thumb span {
             position: absolute;
             left: 18px;
             bottom: 16px;
-            z-index: 1;
-            color: color-mix(in srgb, var(--text) 88%, var(--primary));
+            z-index: 2;
+            color: #fff;
             font-size: 0.78rem;
             font-weight: 800;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.54);
         }
 
         .project-thumb .orb {
@@ -1182,6 +1292,16 @@
                 width: 100%;
             }
 
+            .cv-dropdown {
+                width: 100%;
+            }
+
+            .cv-menu {
+                right: 0;
+                width: 100%;
+                min-width: 0;
+            }
+
             .hero-visual,
             .avatar-card {
                 min-height: 360px;
@@ -1264,7 +1384,18 @@
                         <div class="hero-actions">
                             <a class="button primary soundable" href="#projects" data-i18n="home.ctaProjects">Lihat Project</a>
                             <a class="button soundable" href="#contact" data-i18n="home.ctaContact">Hubungi Saya</a>
-                            <a class="button soundable" href="#" data-i18n="home.ctaCv" aria-label="Download CV placeholder">Download CV</a>
+                            <div class="cv-dropdown" id="cvDropdown">
+                                <button class="button cv-toggle soundable" id="cvMenuButton" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="cvMenu" data-i18n="home.ctaCv">Lihat CV</button>
+                                <div class="cv-menu" id="cvMenu" role="menu" aria-labelledby="cvMenuButton">
+                                    <a class="cv-option soundable" href="https://drive.google.com/file/d/1Iw-J2-H6miXWBsy4XL6NaWn8cNc6Gfhh/view?usp=sharing" target="_blank" rel="noopener noreferrer" role="menuitem">
+                                        <span data-i18n="home.cvIndonesia">CV Indonesia</span>
+                                    </a>
+                                    <span class="cv-option is-disabled" role="menuitem" aria-disabled="true">
+                                        <span data-i18n="home.cvEnglish">CV English</span>
+                                        <span class="cv-status" data-i18n="home.cvComingSoon">Belum tersedia</span>
+                                    </span>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -1321,7 +1452,10 @@
 
                     <div class="grid two">
                         <article class="card project-card reveal">
-                            <div class="project-thumb"><span>AI HEALTH PLATFORM</span><div class="orb"></div></div>
+                            <div class="project-thumb">
+                                <img src="{{ asset('images/projects/Thumbnail BrainLab.png') }}" alt="BrainLab health education web app and AI detection thumbnail" loading="lazy">
+                                <span>AI HEALTH PLATFORM</span>
+                            </div>
                             <div class="project-top">
                                 <div>
                                     <h3>BrainLab — <span data-i18n="project.brainlab.title">Aplikasi Web Edukasi Kesehatan & Deteksi AI</span></h3>
@@ -1337,7 +1471,10 @@
                         </article>
 
                         <article class="card project-card reveal">
-                            <div class="project-thumb"><span>COMMERCE EXPERIENCE</span><div class="orb"></div></div>
+                            <div class="project-thumb">
+                                <img src="{{ asset('images/projects/Thumbnail BRL Fashion.png') }}" alt="BRL Fashion e-commerce platform thumbnail" loading="lazy">
+                                <span>COMMERCE EXPERIENCE</span>
+                            </div>
                             <div class="project-top">
                                 <div>
                                     <h3>BRL Fashion — <span data-i18n="project.brl.title">Platform E-Commerce</span></h3>
@@ -1354,7 +1491,10 @@
                         </article>
 
                         <article class="card project-card reveal">
-                            <div class="project-thumb"><span>ADMIN LEARNING SYSTEM</span><div class="orb"></div></div>
+                            <div class="project-thumb">
+                                <img src="{{ asset('images/projects/Thumbnail SigmaEdu.png') }}" alt="SigmaEdu kindergarten education website thumbnail" loading="lazy">
+                                <span>ADMIN LEARNING SYSTEM</span>
+                            </div>
                             <div class="project-top">
                                 <div>
                                     <h3>SigmaEdu — <span data-i18n="project.sigma.title">Web Edukasi Anak TK</span></h3>
@@ -1370,7 +1510,10 @@
                         </article>
 
                         <article class="card project-card reveal">
-                            <div class="project-thumb"><span>MOBILE PRODUCTIVITY</span><div class="orb"></div></div>
+                            <div class="project-thumb">
+                                <img src="{{ asset('images/projects/Thumbnail E-Link.png') }}" alt="E-Link to-do list mobile app thumbnail" loading="lazy">
+                                <span>MOBILE PRODUCTIVITY</span>
+                            </div>
                             <div class="project-top">
                                 <div>
                                     <h3>E-Link — <span data-i18n="project.elink.title">Aplikasi To-Do List</span></h3>
@@ -1499,7 +1642,10 @@
                     badgeOpen: "Open for Internship",
                     ctaProjects: "Lihat Project",
                     ctaContact: "Hubungi Saya",
-                    ctaCv: "Download CV"
+                    ctaCv: "Lihat CV",
+                    cvIndonesia: "CV Indonesia",
+                    cvEnglish: "CV English",
+                    cvComingSoon: "Belum tersedia"
                 },
                 about: {
                     eyebrow: "About",
@@ -1578,7 +1724,10 @@
                     badgeOpen: "Open for Internship",
                     ctaProjects: "View Projects",
                     ctaContact: "Contact Me",
-                    ctaCv: "Download CV"
+                    ctaCv: "View CV",
+                    cvIndonesia: "CV Indonesia",
+                    cvEnglish: "CV English",
+                    cvComingSoon: "Coming Soon"
                 },
                 about: {
                     eyebrow: "About",
@@ -1656,6 +1805,8 @@
         const navLinks = document.getElementById("navLinks");
         const cursor = document.getElementById("cursor");
         const dynamicStatus = document.getElementById("dynamicStatus");
+        const cvDropdown = document.getElementById("cvDropdown");
+        const cvMenuButton = document.getElementById("cvMenuButton");
 
         let isMuted = localStorage.getItem("portfolio-muted") === "true";
         let audioContext;
@@ -1747,6 +1898,16 @@
             updateDynamicStatus(true);
         }
 
+        function closeCvMenu() {
+            cvDropdown.classList.remove("is-open");
+            cvMenuButton.setAttribute("aria-expanded", "false");
+        }
+
+        function toggleCvMenu() {
+            const isOpen = cvDropdown.classList.toggle("is-open");
+            cvMenuButton.setAttribute("aria-expanded", String(isOpen));
+        }
+
         applyTheme(localStorage.getItem("portfolio-theme") || "light");
         applyLanguage(currentLanguage);
         updateMuteButton();
@@ -1774,6 +1935,32 @@
         menuButton.addEventListener("click", () => {
             navLinks.classList.toggle("is-open");
             playClickSound();
+        });
+
+        cvMenuButton.addEventListener("click", (event) => {
+            event.stopPropagation();
+            toggleCvMenu();
+        });
+
+        cvDropdown.addEventListener("click", (event) => {
+            if (event.target.closest("a")) {
+                closeCvMenu();
+                return;
+            }
+
+            event.stopPropagation();
+        });
+
+        document.addEventListener("click", (event) => {
+            if (!cvDropdown.contains(event.target)) {
+                closeCvMenu();
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                closeCvMenu();
+            }
         });
 
         document.querySelectorAll(".soundable").forEach((element) => {
