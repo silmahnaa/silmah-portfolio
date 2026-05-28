@@ -979,6 +979,7 @@
         .experience-item,
         .timeline-item {
             position: relative;
+            display: block;
             overflow: hidden;
             padding: 24px 24px 24px 30px;
             transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
@@ -1023,6 +1024,74 @@
 
         .timeline-item h3 + p {
             margin-top: 10px;
+        }
+
+        .timeline-item.is-featured-archive {
+            display: grid;
+            grid-template-columns: 108px minmax(0, 1fr);
+            gap: 16px;
+            padding: 16px;
+            align-items: center;
+        }
+
+        .timeline-item.is-featured-archive::before {
+            display: none;
+        }
+
+        .archive-thumb {
+            position: relative;
+            min-height: 132px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: color-mix(in srgb, var(--surface-strong) 76%, transparent);
+        }
+
+        .archive-thumb img {
+            width: 100%;
+            height: 100%;
+            min-height: 132px;
+            object-fit: cover;
+            transition: transform 320ms ease, filter 320ms ease;
+        }
+
+        .archive-thumb::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, transparent, rgba(16, 19, 29, 0.5)),
+                linear-gradient(135deg, color-mix(in srgb, var(--primary) 18%, transparent), color-mix(in srgb, var(--secondary) 14%, transparent));
+        }
+
+        .archive-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .archive-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            color: var(--primary-strong);
+            font-size: 0.88rem;
+            font-weight: 800;
+        }
+
+        .archive-cta::after {
+            content: "->";
+            transition: transform 180ms ease;
+        }
+
+        .timeline-item.is-featured-archive:hover .archive-thumb img,
+        .gallery-card.is-clickable-memory:hover img {
+            filter: saturate(1.1) contrast(1.04);
+            transform: scale(1.06);
+        }
+
+        .timeline-item.is-featured-archive:hover .archive-cta::after {
+            transform: translateX(4px);
         }
 
         .muted {
@@ -1106,6 +1175,61 @@
             max-width: 240px;
             margin-top: 8px;
             font-size: 1.24rem;
+        }
+
+        .gallery-card.is-clickable-memory {
+            min-height: 100%;
+            padding: 0;
+            grid-column: span 2;
+            aspect-ratio: 16 / 10;
+            isolation: isolate;
+        }
+
+        .gallery-card.is-clickable-memory img {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 320ms ease, filter 320ms ease;
+        }
+
+        .gallery-card.is-clickable-memory::before {
+            inset: 14px;
+            z-index: 1;
+            background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--surface-strong) 28%, transparent), transparent);
+        }
+
+        .gallery-card.is-clickable-memory::after {
+            inset: 0;
+            top: auto;
+            right: auto;
+            z-index: 0;
+            width: 100%;
+            height: 70%;
+            border-radius: 0;
+            background: linear-gradient(180deg, transparent, rgba(16, 19, 29, 0.84));
+            box-shadow: none;
+        }
+
+        .gallery-card.is-clickable-memory .gallery-card-content {
+            position: absolute;
+            inset: auto 22px 22px;
+            z-index: 2;
+        }
+
+        .gallery-card.is-clickable-memory span {
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        .gallery-card.is-clickable-memory h3 {
+            color: #fff;
+        }
+
+        .gallery-card.is-clickable-memory .archive-cta {
+            color: #fff;
+            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.42);
         }
 
         .contact-panel {
@@ -1254,6 +1378,14 @@
             .gallery-card:nth-child(3) {
                 grid-column: auto;
                 transform: none;
+            }
+
+            .timeline-item.is-featured-archive {
+                grid-template-columns: 1fr;
+            }
+
+            .archive-thumb {
+                aspect-ratio: 16 / 9;
             }
         }
 
@@ -1584,13 +1716,30 @@
                     </div>
                     <div class="museum-layout">
                         <div class="timeline">
-                            <article class="card timeline-item reveal"><span class="tag">Archive 01</span><h3>Inbound Program Documentation</h3><p class="muted" data-i18n="journey.inbound">Album dokumentasi kegiatan inbound dan pertukaran budaya.</p></article>
+                            <a class="card timeline-item is-featured-archive reveal" href="{{ url('/journey/inbound') }}">
+                                <div class="archive-thumb">
+                                    <img src="{{ asset('images/journey/inbound/Section 1 - Hero.webp') }}" alt="Preview of UB and UTP Malaysia inbound program archive" loading="lazy">
+                                </div>
+                                <div class="archive-content">
+                                    <span class="tag">Archive 01</span>
+                                    <h3>Inbound Program Documentation</h3>
+                                    <p class="muted" data-i18n="journey.inbound">Album dokumentasi kegiatan inbound dan pertukaran budaya.</p>
+                                    <span class="archive-cta">Buka Arsip</span>
+                                </div>
+                            </a>
                             <article class="card timeline-item reveal"><span class="tag">Archive 02</span><h3>Project Behind The Scenes</h3><p class="muted" data-i18n="journey.behind">Catatan proses riset, desain, development, dan koordinasi tim.</p></article>
                             <article class="card timeline-item reveal"><span class="tag">Archive 03</span><h3>Campus Activities</h3><p class="muted" data-i18n="journey.campus">Ruang untuk aktivitas kampus dan kolaborasi akademik.</p></article>
                             <article class="card timeline-item reveal"><span class="tag">Archive 04</span><h3>Certificates & Achievements</h3><p class="muted" data-i18n="journey.certificates">Koleksi sertifikat, pencapaian, dan milestone pembelajaran.</p></article>
                         </div>
                         <div class="grid two">
-                            <div class="gallery-card reveal"><span>Memory 01</span><h3>Inbound Program Documentation</h3></div>
+                            <a class="gallery-card is-clickable-memory reveal" href="{{ url('/journey/inbound') }}">
+                                <img src="{{ asset('images/journey/inbound/Section 1 - Hero.webp') }}" alt="Memory 01 preview for inbound program documentation" loading="lazy">
+                                <div class="gallery-card-content">
+                                    <span>Memory 01</span>
+                                    <h3>Inbound Program Documentation</h3>
+                                    <div class="archive-cta">Enter Archive</div>
+                                </div>
+                            </a>
                             <div class="gallery-card reveal"><span>Memory 02</span><h3>Project Behind The Scenes</h3></div>
                             <div class="gallery-card reveal"><span>Memory 03</span><h3>Campus Activities</h3></div>
                             <div class="gallery-card reveal"><span>Memory 04</span><h3>Certificates & Achievements</h3></div>

@@ -10,3 +10,9 @@ Route::view('/', 'welcome')->withoutMiddleware([
     ShareErrorsFromSession::class,
     VerifyCsrfToken::class,
 ]);
+
+Route::view('/journey/inbound', 'journey.inbound')->withoutMiddleware([
+    StartSession::class,
+    ShareErrorsFromSession::class,
+    VerifyCsrfToken::class,
+]);
