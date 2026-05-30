@@ -127,6 +127,10 @@
             transition: background 300ms ease, color 300ms ease;
         }
 
+        body.modal-open {
+            overflow: hidden;
+        }
+
         a,
         button,
         select {
@@ -224,15 +228,44 @@
         }
 
         .brand-mark {
+            position: relative;
+            overflow: hidden;
             display: grid;
-            width: 42px;
-            height: 42px;
+            width: 44px;
+            height: 44px;
             place-items: center;
-            border: 1px solid var(--line);
-            border-radius: 14px;
+            border: 1px solid color-mix(in srgb, var(--secondary) 34%, var(--line));
+            border-radius: 16px;
             color: #fff;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            box-shadow: 0 12px 34px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+            background:
+                radial-gradient(circle at 78% 18%, rgba(255, 255, 255, 0.34), transparent 18%),
+                linear-gradient(145deg, color-mix(in srgb, var(--surface-strong) 28%, transparent), color-mix(in srgb, var(--surface) 10%, transparent)),
+                linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 14px 38px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.44), inset 0 -18px 34px rgba(16, 19, 29, 0.16);
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            text-shadow: 0 0 18px rgba(255, 255, 255, 0.34);
+        }
+
+        .brand-mark::before {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 12px;
+        }
+
+        .brand-mark::after {
+            content: "";
+            position: absolute;
+            right: 8px;
+            top: 8px;
+            width: 5px;
+            height: 5px;
+            border-radius: 999px;
+            background: #fff;
+            box-shadow: 0 0 14px color-mix(in srgb, var(--secondary) 82%, white);
         }
 
         .nav-links {
@@ -310,8 +343,8 @@
             min-height: calc(100vh - 82px);
             display: grid;
             align-items: center;
-            padding-top: 86px;
-            padding-bottom: 88px;
+            padding-top: 52px;
+            padding-bottom: 68px;
         }
 
         .hero::before,
@@ -421,12 +454,13 @@
         }
 
         .hero-prelude {
-            max-width: 520px;
-            margin-bottom: 20px;
+            max-width: 560px;
+            margin-bottom: 18px;
             color: var(--primary-strong);
-            font-size: clamp(0.98rem, 1.5vw, 1.12rem);
-            font-weight: 600;
-            line-height: 1.74;
+            font-size: clamp(1.18rem, 2.1vw, 1.58rem);
+            font-weight: 700;
+            line-height: 1.28;
+            white-space: pre-line;
         }
 
         .gradient-text {
@@ -445,6 +479,12 @@
             line-height: 1.78;
         }
 
+        .hero .hero-subtitle {
+            margin-top: 20px;
+            font-weight: 700;
+            line-height: 1.6;
+        }
+
         .hero-meta {
             display: flex;
             flex-wrap: wrap;
@@ -457,6 +497,10 @@
             flex-wrap: wrap;
             gap: 14px;
             margin-top: 38px;
+        }
+
+        .hero .hero-actions {
+            margin-top: 28px;
         }
 
         .button {
@@ -576,122 +620,428 @@
 
         .hero-visual {
             position: relative;
-            min-height: 500px;
+            min-height: 610px;
+            display: grid;
+            place-items: center;
         }
 
-        .avatar-card {
+        .identity-stage {
             position: relative;
-            overflow: hidden;
-            min-height: 500px;
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            background:
-                linear-gradient(145deg, color-mix(in srgb, var(--surface-strong) 86%, transparent), color-mix(in srgb, var(--surface) 56%, transparent)),
-                linear-gradient(135deg, color-mix(in srgb, var(--primary) 18%, transparent), color-mix(in srgb, var(--secondary) 14%, transparent));
-            box-shadow: var(--shadow), 0 0 80px color-mix(in srgb, var(--glow) 72%, transparent);
-            backdrop-filter: blur(24px);
-            transform: translateY(18px);
+            width: min(100%, 390px);
+            min-height: 610px;
+            display: grid;
+            place-items: center;
+            perspective: 1200px;
         }
 
-        .avatar-card::after {
+        .identity-stage::before,
+        .identity-stage::after {
             content: "";
             position: absolute;
-            inset: auto 12% -18% 12%;
-            height: 42%;
             border-radius: 999px;
-            background: radial-gradient(circle, color-mix(in srgb, var(--secondary) 22%, transparent), transparent 68%);
-            filter: blur(20px);
-        }
-
-        .avatar-card::before {
-            content: "";
-            position: absolute;
-            inset: 18px;
-            border: 1px solid color-mix(in srgb, var(--secondary) 30%, transparent);
-            border-radius: 22px;
-        }
-
-        .avatar-illustration {
-            position: absolute;
-            left: 50%;
-            bottom: 38px;
-            width: min(66%, 292px);
-            aspect-ratio: 0.74;
-            transform: translateX(-50%);
-            opacity: 0.92;
-        }
-
-        .avatar-face {
-            position: absolute;
-            left: 50%;
-            top: 23%;
-            width: 42%;
-            aspect-ratio: 0.82;
-            border-radius: 48% 48% 44% 44%;
-            background: linear-gradient(145deg, #f6cdbd, #eeb9ab);
-            transform: translateX(-50%);
-            box-shadow: inset 0 -18px 30px rgba(132, 76, 82, 0.11);
-        }
-
-        .avatar-hijab {
-            position: absolute;
-            left: 50%;
-            top: 6%;
-            width: 74%;
-            height: 72%;
-            border-radius: 48% 48% 18% 18%;
-            background: linear-gradient(145deg, var(--primary), var(--primary-strong));
-            transform: translateX(-50%);
-            box-shadow: 0 26px 60px var(--glow);
-        }
-
-        .avatar-body {
-            position: absolute;
-            left: 50%;
-            bottom: 0;
-            width: 86%;
-            height: 45%;
-            border-radius: 48px 48px 18px 18px;
-            background: linear-gradient(145deg, var(--secondary), color-mix(in srgb, var(--primary) 34%, white));
-            transform: translateX(-50%);
-        }
-
-        .ambient-accent {
-            position: absolute;
             pointer-events: none;
-            animation: float 7s ease-in-out infinite;
         }
 
-        .ambient-accent.ring {
-            top: 60px;
-            right: 34px;
-            width: 96px;
-            height: 96px;
-            border: 1px solid color-mix(in srgb, var(--secondary) 36%, transparent);
+        .identity-stage::before {
+            width: 330px;
+            height: 330px;
+            background: radial-gradient(circle, color-mix(in srgb, var(--primary) 18%, transparent), transparent 68%);
+            filter: blur(18px);
+            opacity: 0.9;
+        }
+
+        .identity-stage::after {
+            right: 6%;
+            bottom: 12%;
+            width: 140px;
+            height: 140px;
+            border: 1px solid color-mix(in srgb, var(--secondary) 34%, transparent);
+            box-shadow: 0 0 48px color-mix(in srgb, var(--secondary) 22%, transparent), inset 0 0 28px color-mix(in srgb, var(--primary) 16%, transparent);
+        }
+
+        .identity-lanyard {
+            --tilt-x: 0deg;
+            --tilt-y: 0deg;
+            position: relative;
+            z-index: 1;
+            width: min(100%, 334px);
+            padding-top: 8px;
+            transform-style: preserve-3d;
+            animation: lanyardFloat 6.8s ease-in-out infinite;
+        }
+
+        .identity-rig {
+            position: relative;
+            transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+            transform-origin: 50% 8%;
+            transform-style: preserve-3d;
+            transition: transform 180ms ease;
+        }
+
+        .lanyard-lines {
+            position: relative;
+            height: 166px;
+            transform-style: preserve-3d;
+        }
+
+        .lanyard-line {
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            width: 5px;
+            height: 202px;
             border-radius: 999px;
-            box-shadow: 0 0 40px color-mix(in srgb, var(--secondary) 28%, transparent), inset 0 0 28px color-mix(in srgb, var(--primary) 18%, transparent);
+            background:
+                linear-gradient(90deg, rgba(255, 255, 255, 0.24), transparent 38%),
+                linear-gradient(180deg, color-mix(in srgb, var(--primary) 80%, #3b1b5f), color-mix(in srgb, var(--secondary) 72%, #111827));
+            box-shadow: 0 0 24px color-mix(in srgb, var(--primary) 34%, transparent);
+            transform-origin: top center;
         }
 
-        .ambient-accent.line {
-            left: 34px;
-            bottom: 118px;
-            width: 132px;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--secondary), transparent);
-            box-shadow: 0 0 28px var(--glow);
-            transform: rotate(-18deg);
-            animation-delay: -2s;
+        .lanyard-line.left {
+            transform: translateX(-72px) rotate(-15deg);
         }
 
-        .ambient-accent.sparkle {
-            top: 43%;
-            right: 18%;
+        .lanyard-line.right {
+            transform: translateX(67px) rotate(15deg);
+        }
+
+        .lanyard-anchor {
+            position: absolute;
+            top: 136px;
+            left: 50%;
+            width: 58px;
+            height: 28px;
+            border: 1px solid color-mix(in srgb, var(--secondary) 38%, transparent);
+            border-radius: 999px 999px 12px 12px;
+            background:
+                linear-gradient(135deg, color-mix(in srgb, var(--surface-strong) 84%, transparent), color-mix(in srgb, var(--surface) 56%, transparent)),
+                linear-gradient(120deg, color-mix(in srgb, var(--primary) 28%, transparent), color-mix(in srgb, var(--secondary) 20%, transparent));
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(18px);
+            transform: translateX(-50%);
+        }
+
+        .lanyard-anchor::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -17px;
+            width: 18px;
+            height: 24px;
+            border: 1px solid color-mix(in srgb, var(--line) 80%, white 12%);
+            border-radius: 7px;
+            background: linear-gradient(180deg, color-mix(in srgb, var(--secondary) 48%, transparent), color-mix(in srgb, var(--primary) 34%, transparent));
+            transform: translateX(-50%);
+        }
+
+        .identity-card-shell {
+            position: relative;
+            display: block;
+            width: min(100%, 318px);
+            height: 410px;
+            margin: -4px auto 0;
+            border: 0;
+            background: transparent;
+            color: var(--text);
+            cursor: none;
+            outline: none;
+            transform-style: preserve-3d;
+        }
+
+        .identity-card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 760ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .identity-card-shell.is-flipped .identity-card {
+            transform: rotateY(180deg);
+        }
+
+        .identity-card-face {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 20px;
+            border: 1px solid color-mix(in srgb, var(--line) 72%, white 12%);
+            border-radius: 26px;
+            background:
+                radial-gradient(circle at 18% 14%, color-mix(in srgb, var(--secondary) 22%, transparent), transparent 28%),
+                radial-gradient(circle at 88% 28%, color-mix(in srgb, var(--primary) 24%, transparent), transparent 32%),
+                linear-gradient(145deg, color-mix(in srgb, var(--surface-strong) 78%, #10131d 12%), color-mix(in srgb, var(--surface) 56%, #10131d 24%));
+            box-shadow: 0 28px 88px rgba(0, 0, 0, 0.24), 0 0 78px color-mix(in srgb, var(--glow) 78%, transparent);
+            backdrop-filter: blur(26px) saturate(135%);
+            backface-visibility: hidden;
+        }
+
+        .identity-card-face::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(115deg, transparent 0 23%, rgba(255, 255, 255, 0.17) 27%, transparent 34% 100%),
+                repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 12px);
+            opacity: 0.72;
+            pointer-events: none;
+        }
+
+        .identity-card-face.back {
+            transform: rotateY(180deg);
+            pointer-events: none;
+        }
+
+        .identity-card-shell.is-flipped .identity-card-face.front {
+            pointer-events: none;
+        }
+
+        .identity-card-shell.is-flipped .identity-card-face.back {
+            pointer-events: auto;
+        }
+
+        .identity-holo-strip {
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 9px;
+            background: linear-gradient(180deg, var(--secondary), var(--primary), var(--accent), var(--secondary));
+            box-shadow: 0 0 28px color-mix(in srgb, var(--secondary) 42%, transparent);
+        }
+
+        .identity-card-top,
+        .identity-card-footer,
+        .identity-back-top {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .identity-label {
+            color: color-mix(in srgb, var(--secondary) 82%, var(--text));
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+        }
+
+        .identity-year,
+        .identity-chip {
+            border: 1px solid color-mix(in srgb, var(--line) 76%, white 12%);
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--surface-strong) 56%, transparent);
+            color: var(--muted);
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 5px 9px;
+        }
+
+        .identity-photo {
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            width: 100%;
+            aspect-ratio: 1.42;
+            border: 1px solid color-mix(in srgb, var(--secondary) 34%, transparent);
+            border-radius: 18px;
+            background:
+                radial-gradient(circle at 30% 18%, color-mix(in srgb, var(--secondary) 24%, transparent), transparent 32%),
+                linear-gradient(145deg, color-mix(in srgb, var(--primary) 18%, transparent), color-mix(in srgb, var(--surface-strong) 62%, transparent));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+
+        .identity-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 25%;
+            display: block;
+        }
+
+        .identity-photo img.is-hidden {
+            display: none;
+        }
+
+        .identity-photo-fallback[hidden] {
+            display: none;
+        }
+
+        .identity-photo-fallback {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            color: color-mix(in srgb, var(--primary-strong) 82%, var(--text));
+            font-size: 3.1rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-shadow: 0 0 28px color-mix(in srgb, var(--glow) 88%, transparent);
+        }
+
+        .identity-name {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            gap: 8px;
+        }
+
+        .identity-name strong {
+            font-size: 1.55rem;
+            line-height: 1.06;
+        }
+
+        .identity-roles,
+        .identity-focus-list {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .identity-role,
+        .identity-focus-list span {
+            border: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--surface-strong) 42%, transparent);
+            color: var(--text);
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 6px 9px;
+        }
+
+        .identity-status {
+            color: color-mix(in srgb, var(--primary-strong) 84%, var(--text));
+        }
+
+        .identity-card-footer {
+            margin-top: auto;
+            color: var(--muted);
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        .identity-back-title {
+            position: relative;
+            z-index: 1;
+            font-size: 1.55rem;
+        }
+
+        .identity-social-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .identity-social-link {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-height: 48px;
+            padding: 10px;
+            border: 1px solid color-mix(in srgb, var(--line) 76%, white 10%);
+            border-radius: 16px;
+            background: color-mix(in srgb, var(--surface-strong) 52%, transparent);
+            color: var(--text);
+            font-size: 0.88rem;
+            font-weight: 800;
+            transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+        }
+
+        .identity-social-link:hover,
+        .identity-social-link:focus-visible {
+            border-color: color-mix(in srgb, var(--secondary) 42%, var(--line));
+            background: color-mix(in srgb, var(--primary) 14%, transparent);
+            transform: translateY(-2px);
+        }
+
+        .identity-social-icon {
+            display: grid;
+            flex: 0 0 28px;
+            width: 28px;
+            height: 28px;
+            place-items: center;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            font-size: 0.76rem;
+            font-weight: 900;
+        }
+
+        .identity-focus {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            gap: 10px;
+        }
+
+        .identity-focus p,
+        .identity-location {
+            color: var(--muted);
+            font-size: 0.88rem;
+            font-weight: 800;
+        }
+
+        .identity-location {
+            position: relative;
+            z-index: 1;
+            margin-top: auto;
+        }
+
+        .identity-flip-hint {
+            position: absolute;
+            right: 0;
+            bottom: -34px;
+            left: 0;
+            width: fit-content;
+            margin: 0 auto;
+            padding: 4px 10px;
+            border: 0;
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--surface-strong) 36%, transparent);
+            color: var(--muted);
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-align: center;
+            opacity: 0.82;
+            transition: color 180ms ease, opacity 180ms ease, box-shadow 180ms ease;
+        }
+
+        .identity-flip-hint:hover,
+        .identity-flip-hint:focus-visible {
+            color: var(--text);
+            opacity: 1;
+            outline: none;
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--secondary) 28%, transparent);
+        }
+
+        .identity-spark {
+            position: absolute;
+            z-index: 0;
             width: 8px;
             height: 8px;
             border-radius: 999px;
             background: color-mix(in srgb, var(--accent) 86%, white);
-            box-shadow: 0 0 22px var(--accent), 34px -70px 0 -2px color-mix(in srgb, var(--secondary) 82%, transparent), -64px 42px 0 -3px color-mix(in srgb, var(--primary) 86%, transparent);
-            animation-delay: -4s;
+            box-shadow: 0 0 22px var(--accent), 42px -74px 0 -2px color-mix(in srgb, var(--secondary) 82%, transparent), -74px 36px 0 -3px color-mix(in srgb, var(--primary) 86%, transparent);
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .identity-spark.one {
+            top: 30%;
+            right: 2%;
+        }
+
+        .identity-spark.two {
+            bottom: 24%;
+            left: 1%;
+            animation-delay: -3s;
         }
 
         .section-head {
@@ -760,13 +1110,16 @@
             flex-direction: column;
             overflow: hidden;
             padding: 18px;
+            cursor: none;
             transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
         }
 
-        .project-card:hover {
+        .project-card:hover,
+        .project-card:focus-visible {
             transform: translateY(-6px);
             border-color: color-mix(in srgb, var(--primary) 34%, var(--line));
             box-shadow: 0 28px 86px rgba(0, 0, 0, 0.16), 0 0 44px color-mix(in srgb, var(--glow) 58%, transparent);
+            outline: none;
         }
 
         .project-card::before {
@@ -780,7 +1133,8 @@
             pointer-events: none;
         }
 
-        .project-card:hover::before {
+        .project-card:hover::before,
+        .project-card:focus-visible::before {
             opacity: 1;
         }
 
@@ -828,7 +1182,8 @@
             pointer-events: none;
         }
 
-        .project-card:hover .project-thumb img {
+        .project-card:hover .project-thumb img,
+        .project-card:focus-visible .project-thumb img {
             filter: saturate(1.08) contrast(1.04);
             transform: scale(1.05);
         }
@@ -935,6 +1290,211 @@
         .text-link:hover {
             color: var(--text);
             transform: translateX(3px);
+        }
+
+        /* Project modal styles */
+        .project-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 120;
+            display: grid;
+            place-items: center;
+            padding: 28px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 220ms ease;
+        }
+
+        .project-modal.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .project-modal-backdrop {
+            position: absolute;
+            inset: 0;
+            border: 0;
+            background:
+                radial-gradient(circle at 24% 18%, color-mix(in srgb, var(--primary) 20%, transparent), transparent 34%),
+                radial-gradient(circle at 82% 78%, color-mix(in srgb, var(--secondary) 18%, transparent), transparent 32%),
+                color-mix(in srgb, var(--bg) 42%, rgba(3, 7, 18, 0.72));
+            backdrop-filter: blur(18px) saturate(125%);
+            cursor: none;
+        }
+
+        .project-modal-panel {
+            position: relative;
+            width: min(100%, 980px);
+            max-height: min(90vh, 780px);
+            overflow: auto;
+            border: 1px solid color-mix(in srgb, var(--line) 76%, white 12%);
+            border-radius: 28px;
+            background:
+                radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--secondary) 18%, transparent), transparent 28%),
+                radial-gradient(circle at 92% 14%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 30%),
+                linear-gradient(145deg, color-mix(in srgb, var(--surface-strong) 88%, var(--bg) 16%), color-mix(in srgb, var(--surface) 78%, #10131d 10%));
+            box-shadow: 0 34px 110px rgba(0, 0, 0, 0.34), 0 0 78px color-mix(in srgb, var(--glow) 72%, transparent);
+            backdrop-filter: blur(30px) saturate(135%);
+            transform: translateY(18px) scale(0.96);
+            transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .project-modal.is-open .project-modal-panel {
+            transform: translateY(0) scale(1);
+        }
+
+        .project-modal-panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), transparent 34%, color-mix(in srgb, var(--secondary) 10%, transparent));
+            pointer-events: none;
+        }
+
+        .project-modal-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            z-index: 2;
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border: 1px solid color-mix(in srgb, var(--line) 78%, white 12%);
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--surface-strong) 78%, transparent);
+            color: var(--text);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.12);
+            font-size: 1.35rem;
+            font-weight: 400;
+            line-height: 1;
+            transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        .project-modal-close:hover,
+        .project-modal-close:focus-visible {
+            transform: translateY(-1px);
+            border-color: color-mix(in srgb, var(--primary) 40%, var(--line));
+            box-shadow: 0 16px 42px color-mix(in srgb, var(--glow) 48%, transparent);
+            outline: none;
+        }
+
+        .project-modal-content {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: minmax(0, 1.22fr) minmax(280px, 0.78fr);
+            gap: 24px;
+            padding: 24px;
+        }
+
+        .project-modal-media {
+            display: grid;
+            min-height: 440px;
+            place-items: center;
+            overflow: hidden;
+            border: 1px solid color-mix(in srgb, var(--secondary) 28%, var(--line));
+            border-radius: 22px;
+            background:
+                radial-gradient(circle at 24% 18%, color-mix(in srgb, var(--secondary) 16%, transparent), transparent 32%),
+                linear-gradient(145deg, color-mix(in srgb, var(--surface-strong) 62%, transparent), color-mix(in srgb, var(--surface) 44%, transparent));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        }
+
+        .project-modal-media img {
+            width: 100%;
+            height: 100%;
+            max-height: 560px;
+            object-fit: contain;
+            padding: 8px;
+        }
+
+        .project-modal-details {
+            display: flex;
+            min-width: 0;
+            flex-direction: column;
+            gap: 13px;
+            padding: 6px 8px 6px 0;
+        }
+
+        .project-modal-label {
+            width: fit-content;
+            border: 1px solid color-mix(in srgb, var(--secondary) 32%, var(--line));
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--surface-strong) 58%, transparent);
+            color: var(--primary-strong);
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            padding: 7px 10px;
+            text-transform: uppercase;
+        }
+
+        .project-modal-title {
+            max-width: none;
+            display: -webkit-box;
+            overflow: hidden;
+            font-size: clamp(1.25rem, 2vw, 1.78rem);
+            line-height: 1.12;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+        }
+
+        .project-modal-category {
+            margin-top: -5px;
+            color: color-mix(in srgb, var(--primary-strong) 88%, var(--text));
+            font-size: clamp(0.98rem, 1.4vw, 1.12rem);
+            font-weight: 800;
+            line-height: 1.35;
+        }
+
+        .project-modal-meta {
+            display: grid;
+            gap: 4px;
+        }
+
+        .project-modal-meta span,
+        .project-modal-stack-label {
+            color: var(--muted);
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .project-modal-meta strong {
+            color: var(--primary-strong);
+            font-size: 1rem;
+        }
+
+        .project-modal-description {
+            color: var(--muted);
+            font-size: 0.94rem;
+            line-height: 1.62;
+        }
+
+        .project-modal-stack {
+            display: grid;
+            gap: 9px;
+        }
+
+        .project-modal-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .project-modal-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: auto;
+            padding-top: 4px;
+        }
+
+        .project-modal-actions .button {
+            min-height: 46px;
         }
 
         .skill-card {
@@ -1311,10 +1871,23 @@
             }
         }
 
+        @keyframes lanyardFloat {
+            0%,
+            100% {
+                transform: translateY(-30px) rotate(-0.8deg);
+            }
+            50% {
+                transform: translateY(-46px) rotate(0.8deg);
+            }
+        }
+
         @media (max-width: 980px) {
             body,
             button,
-            select {
+            select,
+            .identity-card-shell,
+            .project-card,
+            .project-modal-backdrop {
                 cursor: auto;
             }
 
@@ -1345,6 +1918,7 @@
 
             .hero-grid,
             .section-head,
+            .project-modal-content,
             .museum-layout,
             .contact-panel,
             .skills-flow,
@@ -1360,11 +1934,12 @@
 
             .hero {
                 min-height: auto;
+                padding-top: 44px;
             }
 
             .hero-visual,
-            .avatar-card {
-                min-height: 430px;
+            .identity-stage {
+                min-height: 560px;
             }
 
             .skills-flow .skill-card,
@@ -1392,12 +1967,27 @@
         @media (pointer: coarse) {
             body,
             button,
-            select {
+            select,
+            .identity-card-shell,
+            .project-card,
+            .project-modal-backdrop {
                 cursor: auto;
             }
 
             .cursor {
                 display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .identity-lanyard,
+            .identity-spark {
+                animation: none;
+            }
+
+            .identity-card,
+            .identity-rig {
+                transition: none;
             }
         }
 
@@ -1434,17 +2024,87 @@
                 min-width: 0;
             }
 
-            .hero-visual,
-            .avatar-card {
-                min-height: 360px;
+            .project-modal {
+                padding: 14px;
             }
 
-            .ambient-accent.ring {
+            .project-modal-panel {
+                max-height: 88vh;
+                border-radius: 22px;
+            }
+
+            .project-modal-content {
+                gap: 18px;
+                padding: 18px;
+            }
+
+            .project-modal-media {
+                min-height: 240px;
+            }
+
+            .project-modal-title {
+                font-size: clamp(1.18rem, 7vw, 1.48rem);
+            }
+
+            .project-modal-close {
+                top: 12px;
                 right: 12px;
+                width: 38px;
+                height: 38px;
             }
 
-            .ambient-accent.line {
-                left: 12px;
+            .project-modal-details {
+                padding: 0;
+            }
+
+            .project-modal-actions .button {
+                width: 100%;
+            }
+
+            .hero-visual,
+            .identity-stage {
+                min-height: 520px;
+            }
+
+            .identity-lanyard {
+                width: min(100%, 294px);
+            }
+
+            .identity-card-shell {
+                height: 386px;
+            }
+
+            .lanyard-lines {
+                height: 132px;
+            }
+
+            .lanyard-line {
+                top: -18px;
+                height: 162px;
+            }
+
+            .lanyard-anchor {
+                top: 104px;
+            }
+
+            .identity-card-face {
+                gap: 13px;
+                padding: 18px;
+                border-radius: 22px;
+            }
+
+            .identity-name strong,
+            .identity-back-title {
+                font-size: 1.35rem;
+            }
+
+            .identity-social-grid {
+                gap: 8px;
+            }
+
+            .identity-social-link {
+                min-height: 44px;
+                font-size: 0.82rem;
             }
 
             .contact-panel {
@@ -1504,15 +2164,9 @@
             <section class="hero" id="home">
                 <div class="container hero-grid">
                     <div class="reveal">
-                        <span class="eyebrow status-rotator" aria-live="polite"><span class="status-text" id="dynamicStatus">Open to Internship Opportunities</span></span>
-                        <p class="hero-prelude" data-i18n="home.prelude">Membangun web, mobile, dan pengalaman digital dengan detail yang terasa.</p>
+                        <p class="hero-prelude" data-i18n="home.prelude">Building digital products<br>with clarity, care, and purpose.</p>
                         <h1><span class="gradient-text" data-i18n="home.title">Silmah Nabilah</span></h1>
-                        <p class="hero-subtitle" data-i18n="home.subtitle">Web Developer • Mobile App Developer • UI/UX Enthusiast • AI Explorer • IoT Explorer</p>
-                        <div class="hero-meta">
-                            <span class="chip" data-i18n="home.badgeBased">Based in Indonesia</span>
-                            <span class="chip" data-i18n="home.badgeOpen">Open for Internship</span>
-                            <span class="chip">AI & IoT Explorer</span>
-                        </div>
+                        <p class="hero-subtitle" data-i18n="home.subtitle">Web Developer · Mobile Developer · AI & IoT Explorer</p>
                         <div class="hero-actions">
                             <a class="button primary soundable" href="#projects" data-i18n="home.ctaProjects">Lihat Project</a>
                             <a class="button soundable" href="#contact" data-i18n="home.ctaContact">Hubungi Saya</a>
@@ -1532,15 +2186,90 @@
                     </div>
 
                     <div class="hero-visual reveal">
-                        <div class="avatar-card" aria-label="Aesthetic placeholder avatar berhijab">
-                            <div class="avatar-illustration" aria-hidden="true">
-                                <div class="avatar-hijab"></div>
-                                <div class="avatar-face"></div>
-                                <div class="avatar-body"></div>
+                        <div class="identity-stage" aria-label="Interactive digital identity lanyard">
+                            <div class="identity-spark one" aria-hidden="true"></div>
+                            <div class="identity-spark two" aria-hidden="true"></div>
+                            <div class="identity-lanyard" id="identityLanyard">
+                                <div class="identity-rig">
+                                    <div class="lanyard-lines" aria-hidden="true">
+                                        <span class="lanyard-line left"></span>
+                                        <span class="lanyard-line right"></span>
+                                        <span class="lanyard-anchor"></span>
+                                    </div>
+
+                                    <div class="identity-card-shell" id="identityCard" aria-label="Digital identity card">
+                                        <div class="identity-card">
+                                            <article class="identity-card-face front" aria-label="Digital identity card front">
+                                                <span class="identity-holo-strip" aria-hidden="true"></span>
+                                                <div class="identity-card-top">
+                                                    <span class="identity-label">DIGITAL IDENTITY</span>
+                                                    <span class="identity-year">2026</span>
+                                                </div>
+
+                                                <div class="identity-photo">
+                                                    <img src="{{ asset('images/profile/silmah-passphoto.webp') }}" alt="Silmah Nabilah pass photo" loading="lazy" onload="this.classList.remove('is-hidden'); this.nextElementSibling.setAttribute('hidden', '');" onerror="this.classList.add('is-hidden'); this.nextElementSibling.removeAttribute('hidden');">
+                                                    <span class="identity-photo-fallback" hidden>SN</span>
+                                                </div>
+
+                                                <div class="identity-name">
+                                                    <strong>Silmah Nabilah</strong>
+                                                    <div class="identity-roles" aria-label="Roles">
+                                                        <span class="identity-role">Web Developer</span>
+                                                        <span class="identity-role">Mobile Developer</span>
+                                                        <span class="identity-role">AI Explorer</span>
+                                                        <span class="identity-role">IoT Explorer</span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="identity-card-footer">
+                                                    <span class="identity-status" data-i18n="identity.status">Terbuka untuk Magang</span>
+                                                    <span>&copy; 2026</span>
+                                                </div>
+                                            </article>
+
+                                            <article class="identity-card-face back" aria-label="Digital identity card back">
+                                                <span class="identity-holo-strip" aria-hidden="true"></span>
+                                                <div class="identity-back-top">
+                                                    <h3 class="identity-back-title" data-i18n="identity.connect">Terhubung Denganku</h3>
+                                                    <span class="identity-chip">SN</span>
+                                                </div>
+
+                                                <div class="identity-social-grid">
+                                                    <a class="identity-social-link soundable" href="https://github.com/silmahnaa" target="_blank" rel="noopener noreferrer" aria-label="Open Silmah Nabilah GitHub profile">
+                                                        <span class="identity-social-icon" aria-hidden="true">GH</span>
+                                                        <span>GitHub</span>
+                                                    </a>
+                                                    <a class="identity-social-link soundable" href="https://www.linkedin.com/in/silmah-nabilah" target="_blank" rel="noopener noreferrer" aria-label="Open Silmah Nabilah LinkedIn profile">
+                                                        <span class="identity-social-icon" aria-hidden="true">in</span>
+                                                        <span>LinkedIn</span>
+                                                    </a>
+                                                    <a class="identity-social-link soundable" href="https://www.instagram.com/silnblh._/" target="_blank" rel="noopener noreferrer" aria-label="Open Silmah Nabilah Instagram profile">
+                                                        <span class="identity-social-icon" aria-hidden="true">IG</span>
+                                                        <span>Instagram</span>
+                                                    </a>
+                                                    <a class="identity-social-link soundable" href="mailto:silmahnabilah@gmail.com" aria-label="Email Silmah Nabilah">
+                                                        <span class="identity-social-icon" aria-hidden="true">@</span>
+                                                        <span>Email</span>
+                                                    </a>
+                                                </div>
+
+                                                <div class="identity-focus">
+                                                    <p data-i18n="identity.focus">Current Focus:</p>
+                                                    <div class="identity-focus-list">
+                                                        <span>Web Development</span>
+                                                        <span>Mobile Development</span>
+                                                        <span>AI Exploration</span>
+                                                        <span>IoT Exploration</span>
+                                                    </div>
+                                                </div>
+
+                                                <p class="identity-location" data-i18n="identity.location">Berdomisili di Malang, Indonesia</p>
+                                            </article>
+                                        </div>
+                                        <button class="identity-flip-hint" id="identityFlipButton" type="button" aria-pressed="false" aria-label="Flip digital identity card" data-i18n="identity.flipHint">Klik untuk balik</button>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="ambient-accent ring"></div>
-                            <div class="ambient-accent line"></div>
-                            <div class="ambient-accent sparkle"></div>
                         </div>
                     </div>
                 </div>
@@ -1583,7 +2312,7 @@
                     </div>
 
                     <div class="grid two">
-                        <article class="card project-card reveal">
+                        <article class="card project-card reveal" tabindex="0" data-project-modal-card aria-label="Open BrainLab project preview">
                             <div class="project-thumb">
                                 <img src="{{ asset('images/projects/Thumbnail BrainLab.png') }}" alt="BrainLab health education web app and AI detection thumbnail" loading="lazy">
                                 <span>AI HEALTH PLATFORM</span>
@@ -1598,11 +2327,11 @@
                             <p data-i18n="project.brainlab.desc">Platform kesehatan berbasis web dengan fitur deteksi tumor otak menggunakan integrasi Python dan YOLOv8-nano.</p>
                             <div class="tags"><span class="tag">Laravel</span><span class="tag">Python</span><span class="tag">YOLOv8</span><span class="tag">Web Development</span></div>
                             <div class="project-links">
-                                <a class="text-link soundable" href="https://youtu.be/9X0kjlQGWek" target="_blank" rel="noreferrer" data-i18n="projects.video">Video demo</a>
+                                <a class="text-link soundable" href="https://youtu.be/9X0kjlQGWek" target="_blank" rel="noopener noreferrer" data-i18n="projects.video">Video demo</a>
                             </div>
                         </article>
 
-                        <article class="card project-card reveal">
+                        <article class="card project-card reveal" tabindex="0" data-project-modal-card aria-label="Open BRL Fashion project preview">
                             <div class="project-thumb">
                                 <img src="{{ asset('images/projects/Thumbnail BRL Fashion.png') }}" alt="BRL Fashion e-commerce platform thumbnail" loading="lazy">
                                 <span>COMMERCE EXPERIENCE</span>
@@ -1617,12 +2346,12 @@
                             <p data-i18n="project.brl.desc">Platform e-commerce fashion berbasis Laravel. Berkontribusi pada UI refinement, implementasi front-end, alur checkout, dan komunikasi kebutuhan dengan pemilik brand.</p>
                             <div class="tags"><span class="tag">Laravel</span><span class="tag">Blade</span><span class="tag">UI/UX</span><span class="tag">Figma</span></div>
                             <div class="project-links">
-                                <a class="text-link soundable" href="https://youtu.be/7Ux7cKORdnk?si=_RlPkeY3zmW-D2MB" target="_blank" rel="noreferrer" data-i18n="projects.video">Video demo</a>
-                                <a class="text-link soundable" href="https://brl-fashion-production.up.railway.app/" target="_blank" rel="noreferrer" data-i18n="projects.live">Live hosting</a>
+                                <a class="text-link soundable" href="https://youtu.be/7Ux7cKORdnk?si=_RlPkeY3zmW-D2MB" target="_blank" rel="noopener noreferrer" data-i18n="projects.video">Video demo</a>
+                                <a class="text-link soundable" href="https://brl-fashion-production.up.railway.app/" target="_blank" rel="noopener noreferrer" data-i18n="projects.live">Live hosting</a>
                             </div>
                         </article>
 
-                        <article class="card project-card reveal">
+                        <article class="card project-card reveal" tabindex="0" data-project-modal-card aria-label="Open SigmaEdu project preview">
                             <div class="project-thumb">
                                 <img src="{{ asset('images/projects/Thumbnail SigmaEdu.png') }}" alt="SigmaEdu kindergarten education website thumbnail" loading="lazy">
                                 <span>ADMIN LEARNING SYSTEM</span>
@@ -1637,11 +2366,11 @@
                             <p data-i18n="project.sigma.desc">Website edukasi anak TK dengan dashboard admin untuk mengelola konten edukasi dan data pengguna menggunakan PHP dan MySQL.</p>
                             <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Figma</span><span class="tag">CRUD</span><span class="tag">Admin Dashboard</span></div>
                             <div class="project-links">
-                                <a class="text-link soundable" href="https://youtu.be/TNZJD9hhWd8" target="_blank" rel="noreferrer" data-i18n="projects.video">Video demo</a>
+                                <a class="text-link soundable" href="https://youtu.be/TNZJD9hhWd8" target="_blank" rel="noopener noreferrer" data-i18n="projects.video">Video demo</a>
                             </div>
                         </article>
 
-                        <article class="card project-card reveal">
+                        <article class="card project-card reveal" tabindex="0" data-project-modal-card aria-label="Open E-Link project preview">
                             <div class="project-thumb">
                                 <img src="{{ asset('images/projects/Thumbnail E-Link.png') }}" alt="E-Link to-do list mobile app thumbnail" loading="lazy">
                                 <span>MOBILE PRODUCTIVITY</span>
@@ -1656,7 +2385,7 @@
                             <p data-i18n="project.elink.desc">Aplikasi produktivitas mobile menggunakan Flutter untuk membantu pengguna mengatur tugas berdasarkan kategori.</p>
                             <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Mobile App</span></div>
                             <div class="project-links">
-                                <a class="text-link soundable" href="https://youtube.com/shorts/CUCp0HQyTuk?feature=share" target="_blank" rel="noreferrer" data-i18n="projects.video">Video demo</a>
+                                <a class="text-link soundable" href="https://youtube.com/shorts/CUCp0HQyTuk?feature=share" target="_blank" rel="noopener noreferrer" data-i18n="projects.video">Video demo</a>
                             </div>
                         </article>
                     </div>
@@ -1770,6 +2499,36 @@
             </section>
         </main>
 
+        <!-- Project modal markup -->
+        <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" aria-describedby="projectModalDescription" hidden>
+            <button class="project-modal-backdrop" id="projectModalBackdrop" type="button" aria-label="Close project preview"></button>
+            <div class="project-modal-panel" role="document">
+                <button class="project-modal-close soundable" id="projectModalCloseIcon" type="button" aria-label="Close project preview">&times;</button>
+                <div class="project-modal-content">
+                    <div class="project-modal-media">
+                        <img id="projectModalImage" src="" alt="">
+                    </div>
+                    <div class="project-modal-details">
+                        <span class="project-modal-label" data-i18n="modal.projectPreview">Pratinjau Project</span>
+                        <h3 class="project-modal-title" id="projectModalTitle"></h3>
+                        <p class="project-modal-category" id="projectModalCategory"></p>
+                        <div class="project-modal-meta">
+                            <span data-i18n="modal.role">Peran</span>
+                            <strong id="projectModalRole"></strong>
+                        </div>
+                        <p class="project-modal-description" id="projectModalDescription"></p>
+                        <div class="project-modal-stack">
+                            <span class="project-modal-stack-label" data-i18n="modal.techStack">Teknologi</span>
+                            <div class="project-modal-tags" id="projectModalTags"></div>
+                        </div>
+                        <div class="project-modal-actions" id="projectModalActions">
+                            <button class="button soundable" id="projectModalCloseButton" type="button" data-i18n="modal.close">Tutup</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <footer class="footer">
             <div class="container footer-inner">
                 <p><strong>Designed & developed by Silmah Nabilah.</strong></p>
@@ -1784,17 +2543,22 @@
                 nav: { home: "Home", about: "About", projects: "Projects", skills: "Skills", experience: "Experience", journey: "Journey", contact: "Contact" },
                 home: {
                     statusOptions: ["Open to Internship Opportunities", "Open to Work", "Building Cool Stuff", "Exploring AI & IoT", "Let's Collaborate", "Creating Digital Experiences"],
-                    prelude: "Membangun web, mobile, dan pengalaman digital dengan detail yang terasa.",
+                    prelude: "Building digital products\nwith clarity, care, and purpose.",
                     title: "Silmah Nabilah",
-                    subtitle: "Web Developer • Mobile App Developer • UI/UX Enthusiast • AI Explorer • IoT Explorer",
-                    badgeBased: "Based in Indonesia",
-                    badgeOpen: "Open for Internship",
+                    subtitle: "Web Developer · Mobile Developer · AI & IoT Explorer",
                     ctaProjects: "Lihat Project",
                     ctaContact: "Hubungi Saya",
                     ctaCv: "Lihat CV",
                     cvIndonesia: "CV Indonesia",
                     cvEnglish: "CV English",
                     cvComingSoon: "Belum tersedia"
+                },
+                identity: {
+                    status: "Terbuka untuk Magang",
+                    connect: "Terhubung Denganku",
+                    focus: "Fokus Saat Ini:",
+                    location: "Berdomisili di Malang, Indonesia",
+                    flipHint: "Klik untuk balik"
                 },
                 about: {
                     eyebrow: "About",
@@ -1810,6 +2574,14 @@
                     lead: "Beberapa karya yang paling mewakili cara saya berpikir: jelas, fungsional, dan dekat dengan kebutuhan pengguna.",
                     video: "Video demo",
                     live: "Live hosting"
+                },
+                modal: {
+                    projectPreview: "Pratinjau Project",
+                    close: "Tutup",
+                    videoDemo: "Video Demo",
+                    liveHosting: "Live Hosting",
+                    techStack: "Teknologi",
+                    role: "Peran"
                 },
                 project: {
                     brainlab: {
@@ -1866,17 +2638,22 @@
                 nav: { home: "Home", about: "About", projects: "Projects", skills: "Skills", experience: "Experience", journey: "Journey", contact: "Contact" },
                 home: {
                     statusOptions: ["Open to Internship Opportunities", "Open to Work", "Building Cool Stuff", "Exploring AI & IoT", "Let's Collaborate", "Creating Digital Experiences"],
-                    prelude: "Building web, mobile, and digital experiences with intentional detail.",
+                    prelude: "Building digital products\nwith clarity, care, and purpose.",
                     title: "Silmah Nabilah",
-                    subtitle: "Web Developer • Mobile App Developer • UI/UX Enthusiast • AI Explorer • IoT Explorer",
-                    badgeBased: "Based in Indonesia",
-                    badgeOpen: "Open for Internship",
+                    subtitle: "Web Developer · Mobile Developer · AI & IoT Explorer",
                     ctaProjects: "View Projects",
                     ctaContact: "Contact Me",
                     ctaCv: "View CV",
                     cvIndonesia: "CV Indonesia",
                     cvEnglish: "CV English",
                     cvComingSoon: "Coming Soon"
+                },
+                identity: {
+                    status: "Open to Internship",
+                    connect: "Connect With Me",
+                    focus: "Current Focus:",
+                    location: "Based in Malang, Indonesia",
+                    flipHint: "Click to flip"
                 },
                 about: {
                     eyebrow: "About",
@@ -1892,6 +2669,14 @@
                     lead: "A few pieces that reflect how I think: clear, functional, and close to real user needs.",
                     video: "Demo video",
                     live: "Live hosting"
+                },
+                modal: {
+                    projectPreview: "Project Preview",
+                    close: "Close",
+                    videoDemo: "Video Demo",
+                    liveHosting: "Live Hosting",
+                    techStack: "Tech Stack",
+                    role: "Role"
                 },
                 project: {
                     brainlab: {
@@ -1956,11 +2741,27 @@
         const dynamicStatus = document.getElementById("dynamicStatus");
         const cvDropdown = document.getElementById("cvDropdown");
         const cvMenuButton = document.getElementById("cvMenuButton");
+        const identityLanyard = document.getElementById("identityLanyard");
+        const identityCard = document.getElementById("identityCard");
+        const identityFlipButton = document.getElementById("identityFlipButton");
+        const projectModal = document.getElementById("projectModal");
+        const projectModalImage = document.getElementById("projectModalImage");
+        const projectModalTitle = document.getElementById("projectModalTitle");
+        const projectModalCategory = document.getElementById("projectModalCategory");
+        const projectModalRole = document.getElementById("projectModalRole");
+        const projectModalDescription = document.getElementById("projectModalDescription");
+        const projectModalTags = document.getElementById("projectModalTags");
+        const projectModalActions = document.getElementById("projectModalActions");
+        const projectModalBackdrop = document.getElementById("projectModalBackdrop");
+        const projectModalCloseIcon = document.getElementById("projectModalCloseIcon");
+        const projectModalCloseButton = document.getElementById("projectModalCloseButton");
 
         let isMuted = localStorage.getItem("portfolio-muted") === "true";
         let audioContext;
         let currentLanguage = localStorage.getItem("portfolio-language") || "id";
         let statusIndex = 0;
+        let activeProjectCard = null;
+        let lastProjectTrigger = null;
 
         function getNestedValue(source, path) {
             return path.split(".").reduce((value, key) => value && value[key], source);
@@ -1979,6 +2780,11 @@
                     element.textContent = value;
                 }
             });
+
+            updateProjectModalA11y();
+            if (projectModal.classList.contains("is-open") && activeProjectCard) {
+                hydrateProjectModal(activeProjectCard);
+            }
 
             statusIndex = 0;
             updateDynamicStatus(false);
@@ -2027,6 +2833,8 @@
         }
 
         function updateDynamicStatus(animate = true) {
+            if (!dynamicStatus) return;
+
             const options = translations[currentLanguage].home.statusOptions;
             const nextText = options[statusIndex % options.length];
 
@@ -2057,10 +2865,116 @@
             cvMenuButton.setAttribute("aria-expanded", String(isOpen));
         }
 
+        function toggleIdentityCard() {
+            const isFlipped = identityCard.classList.toggle("is-flipped");
+            identityFlipButton.setAttribute("aria-pressed", String(isFlipped));
+        }
+
+        function resetIdentityTilt() {
+            identityLanyard.style.setProperty("--tilt-x", "0deg");
+            identityLanyard.style.setProperty("--tilt-y", "0deg");
+        }
+
+        function updateIdentityTilt(event) {
+            const bounds = identityCard.getBoundingClientRect();
+            const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+            const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+
+            identityLanyard.style.setProperty("--tilt-x", `${(-y * 8).toFixed(2)}deg`);
+            identityLanyard.style.setProperty("--tilt-y", `${(x * 10).toFixed(2)}deg`);
+        }
+
+        // Project modal script
+        function updateProjectModalA11y() {
+            const label = translations[currentLanguage].modal.close;
+            projectModalBackdrop.setAttribute("aria-label", label);
+            projectModalCloseIcon.setAttribute("aria-label", label);
+        }
+
+        function createModalAction(link) {
+            const action = document.createElement("a");
+            const href = link.getAttribute("href");
+            const isVideo = /youtu\.?be|youtube/i.test(href);
+
+            action.href = href;
+            action.target = "_blank";
+            action.rel = "noopener noreferrer";
+            action.className = isVideo ? "button primary soundable project-modal-link" : "button soundable project-modal-link";
+            action.textContent = isVideo ? translations[currentLanguage].modal.videoDemo : translations[currentLanguage].modal.liveHosting;
+            action.setAttribute("aria-label", action.textContent);
+            action.addEventListener("click", () => playClickSound());
+            if (window.matchMedia("(pointer: fine)").matches) {
+                action.addEventListener("pointerenter", () => cursor.classList.add("is-active"));
+                action.addEventListener("pointerleave", () => cursor.classList.remove("is-active"));
+            }
+
+            return action;
+        }
+
+        function hydrateProjectModal(card) {
+            const image = card.querySelector(".project-thumb img");
+            const category = card.querySelector(".project-thumb span");
+            const title = card.querySelector(".project-top h3");
+            const role = card.querySelector(".role");
+            const description = card.querySelector("p[data-i18n]");
+            const tags = [...card.querySelectorAll(".tags .tag")];
+            const links = [...card.querySelectorAll(".project-links a")];
+
+            projectModalImage.src = image.getAttribute("src");
+            projectModalImage.alt = image.getAttribute("alt") || title.textContent.trim();
+            projectModalTitle.textContent = title.textContent.trim();
+            projectModalCategory.textContent = category.textContent.trim();
+            projectModalRole.textContent = role.textContent.trim();
+            projectModalDescription.textContent = description.textContent.trim();
+
+            projectModalTags.innerHTML = "";
+            tags.forEach((tag) => {
+                const modalTag = document.createElement("span");
+                modalTag.className = "tag";
+                modalTag.textContent = tag.textContent.trim();
+                projectModalTags.appendChild(modalTag);
+            });
+
+            projectModalActions.querySelectorAll(".project-modal-link").forEach((link) => link.remove());
+            links.forEach((link) => {
+                projectModalActions.insertBefore(createModalAction(link), projectModalCloseButton);
+            });
+        }
+
+        function openProjectModal(card) {
+            activeProjectCard = card;
+            lastProjectTrigger = document.activeElement;
+            hydrateProjectModal(card);
+            updateProjectModalA11y();
+            projectModal.hidden = false;
+            document.body.classList.add("modal-open");
+            requestAnimationFrame(() => {
+                projectModal.classList.add("is-open");
+                projectModalCloseIcon.focus({ preventScroll: true });
+            });
+            playClickSound();
+        }
+
+        function closeProjectModal() {
+            if (!projectModal.classList.contains("is-open")) return;
+
+            projectModal.classList.remove("is-open");
+            document.body.classList.remove("modal-open");
+            window.setTimeout(() => {
+                projectModal.hidden = true;
+                activeProjectCard = null;
+                if (lastProjectTrigger && typeof lastProjectTrigger.focus === "function") {
+                    lastProjectTrigger.focus({ preventScroll: true });
+                }
+            }, 220);
+        }
+
         applyTheme(localStorage.getItem("portfolio-theme") || "light");
         applyLanguage(currentLanguage);
         updateMuteButton();
-        window.setInterval(rotateStatus, 2800);
+        if (dynamicStatus) {
+            window.setInterval(rotateStatus, 2800);
+        }
 
         themeSwitcher.addEventListener("change", (event) => {
             applyTheme(event.target.value);
@@ -2106,7 +3020,45 @@
             }
         });
 
+        identityCard.addEventListener("click", (event) => {
+            if (event.target.closest("a, button")) return;
+            toggleIdentityCard();
+            playClickSound();
+        });
+
+        identityFlipButton.addEventListener("click", () => {
+            toggleIdentityCard();
+            playClickSound();
+        });
+
+        document.querySelectorAll("[data-project-modal-card]").forEach((card) => {
+            card.addEventListener("click", (event) => {
+                if (event.target.closest("a")) return;
+                openProjectModal(card);
+            });
+
+            card.addEventListener("keydown", (event) => {
+                if (!["Enter", " "].includes(event.key) || event.target.closest("a")) return;
+                event.preventDefault();
+                openProjectModal(card);
+            });
+        });
+
+        document.querySelectorAll(".project-links a").forEach((link) => {
+            link.addEventListener("click", (event) => event.stopPropagation());
+            link.addEventListener("keydown", (event) => event.stopPropagation());
+        });
+
+        projectModalBackdrop.addEventListener("click", closeProjectModal);
+        projectModalCloseIcon.addEventListener("click", closeProjectModal);
+        projectModalCloseButton.addEventListener("click", closeProjectModal);
+
         document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && projectModal.classList.contains("is-open")) {
+                closeProjectModal();
+                return;
+            }
+
             if (event.key === "Escape") {
                 closeCvMenu();
             }
@@ -2142,7 +3094,12 @@
                 cursor.style.top = `${event.clientY}px`;
             });
 
-            document.querySelectorAll("a, button, select").forEach((element) => {
+            identityCard.addEventListener("pointermove", updateIdentityTilt);
+            identityCard.addEventListener("pointerenter", () => cursor.classList.add("is-active"));
+            identityCard.addEventListener("pointerleave", resetIdentityTilt);
+            identityCard.addEventListener("pointerleave", () => cursor.classList.remove("is-active"));
+
+            document.querySelectorAll("a, button, select, [data-project-modal-card]").forEach((element) => {
                 element.addEventListener("pointerenter", () => cursor.classList.add("is-active"));
                 element.addEventListener("pointerleave", () => cursor.classList.remove("is-active"));
             });
