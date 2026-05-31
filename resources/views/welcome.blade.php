@@ -1087,12 +1087,113 @@
             padding: 24px;
         }
 
-        .about-copy {
+        .about-intro {
+            max-width: 580px;
+            font-size: 1.02rem;
+            line-height: 1.78;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .about-step-card,
+        .about-education-card,
+        .about-highlight-panel {
+            overflow: hidden;
+            transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+        }
+
+        .about-step-card {
+            grid-column: span 2;
+            min-height: 252px;
+            padding: 24px;
+        }
+
+        .about-step-card::before,
+        .about-education-card::before,
+        .about-highlight-panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background:
+                linear-gradient(135deg, color-mix(in srgb, var(--primary) 14%, transparent), transparent 46%),
+                radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--secondary) 22%, transparent), transparent 34%);
+            opacity: 0;
+            transition: opacity 220ms ease;
+            pointer-events: none;
+        }
+
+        .about-step-card::after {
+            content: "";
+            position: absolute;
+            right: 24px;
+            bottom: 24px;
+            width: 74px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--secondary) 72%, transparent));
+            box-shadow: 0 0 24px color-mix(in srgb, var(--secondary) 42%, transparent);
+        }
+
+        .about-step-card:hover,
+        .about-education-card:hover,
+        .about-highlight-panel:hover {
+            transform: translateY(-5px);
+            border-color: color-mix(in srgb, var(--primary) 36%, var(--line));
+            box-shadow: 0 26px 76px rgba(0, 0, 0, 0.14), 0 0 38px color-mix(in srgb, var(--glow) 58%, transparent);
+        }
+
+        .about-step-card:hover::before,
+        .about-education-card:hover::before,
+        .about-highlight-panel:hover::before {
+            opacity: 1;
+        }
+
+        .about-card-icon {
+            position: relative;
+            z-index: 1;
+            display: inline-grid;
+            width: 42px;
+            height: 42px;
+            margin-bottom: 28px;
+            place-items: center;
+            border: 1px solid color-mix(in srgb, var(--secondary) 42%, var(--line));
+            border-radius: 14px;
+            background:
+                linear-gradient(145deg, color-mix(in srgb, var(--surface-strong) 86%, transparent), color-mix(in srgb, var(--surface) 56%, transparent));
+            color: var(--primary-strong);
+            font-size: 0.78rem;
+            font-weight: 800;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 32px color-mix(in srgb, var(--glow) 62%, transparent);
+        }
+
+        .about-step-card h3,
+        .about-education-card h3,
+        .about-highlight-panel h3 {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 12px;
+        }
+
+        .about-step-card p,
+        .about-education-card span,
+        .about-highlight-panel p {
+            position: relative;
+            z-index: 1;
             color: var(--muted);
-            font-size: 1.06rem;
+        }
+
+        .about-education-card {
+            grid-column: span 4;
+            padding: 26px;
         }
 
         .edu-list {
+            position: relative;
+            z-index: 1;
             display: grid;
             gap: 12px;
             margin-top: 18px;
@@ -1102,6 +1203,39 @@
             display: block;
             color: var(--muted);
             font-size: 0.94rem;
+        }
+
+        .about-school {
+            display: block;
+            font-size: 1.12rem;
+        }
+
+        .about-highlight-panel {
+            grid-column: span 2;
+            padding: 26px;
+        }
+
+        .about-chip-list {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .about-chip {
+            display: inline-flex;
+            align-items: center;
+            min-height: 36px;
+            padding: 8px 12px;
+            border: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--surface-strong) 68%, transparent);
+            color: var(--text);
+            font-size: 0.84rem;
+            font-weight: 700;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
         }
 
         .project-card {
@@ -1918,6 +2052,7 @@
 
             .hero-grid,
             .section-head,
+            .about-grid,
             .project-modal-content,
             .museum-layout,
             .contact-panel,
@@ -1930,6 +2065,12 @@
 
             section:nth-of-type(even) .section-head {
                 grid-template-columns: 1fr;
+            }
+
+            .about-step-card,
+            .about-education-card,
+            .about-highlight-panel {
+                grid-column: auto;
             }
 
             .hero {
@@ -2280,21 +2421,46 @@
                     <div class="section-head reveal">
                         <div>
                             <span class="eyebrow" data-i18n="about.eyebrow">About</span>
-                            <h2 data-i18n="about.title">Merapikan ide, membangun produk yang berguna.</h2>
+                            <h2 data-i18n="about.title">Cara saya merapikan ide menjadi produk digital.</h2>
                         </div>
+                        <p class="about-intro" data-i18n="about.copy">Saya adalah mahasiswa D3 Teknologi Informasi Universitas Brawijaya yang tertarik pada pengembangan web, mobile app, UI/UX, AI, dan IoT. Dalam project, saya tidak hanya fokus pada tampilan atau kode, tetapi juga pada alur, kebutuhan pengguna, komunikasi tim, dan bagaimana solusi bisa benar-benar digunakan.</p>
                     </div>
 
-                    <div class="grid two">
-                        <article class="card pad reveal">
-                            <p class="about-copy" data-i18n="about.copy">Silmah Nabilah adalah mahasiswa D3 Teknologi Informasi Universitas Brawijaya. Ia tertarik pada web, mobile app, UI/UX, AI, dan IoT, dengan cara kerja yang rapi: memahami kebutuhan, menyusun alur, membangun fitur, lalu menjaga komunikasi tim tetap jelas.</p>
+                    <div class="about-grid">
+                        <article class="card about-step-card reveal">
+                            <span class="about-card-icon" aria-hidden="true">01</span>
+                            <h3 data-i18n="about.thinkTitle">Think</h3>
+                            <p data-i18n="about.thinkText">Memahami masalah, mengamati kebutuhan pengguna, lalu merapikan ide menjadi alur yang jelas.</p>
                         </article>
-                        <article class="card pad reveal">
+                        <article class="card about-step-card reveal">
+                            <span class="about-card-icon" aria-hidden="true">02</span>
+                            <h3 data-i18n="about.buildTitle">Build</h3>
+                            <p data-i18n="about.buildText">Mengembangkan solusi melalui web, mobile, UI/UX, AI, maupun IoT sesuai kebutuhan project.</p>
+                        </article>
+                        <article class="card about-step-card reveal">
+                            <span class="about-card-icon" aria-hidden="true">03</span>
+                            <h3 data-i18n="about.collaborateTitle">Collaborate</h3>
+                            <p data-i18n="about.collaborateText">Terbiasa bekerja dalam tim, membuat dokumentasi, menyusun laporan, mengatur kebutuhan project, dan menjaga komunikasi.</p>
+                        </article>
+                        <article class="card about-education-card reveal">
                             <h3 data-i18n="about.educationTitle">Education</h3>
                             <div class="edu-list">
-                                <strong>Universitas Brawijaya</strong>
+                                <strong class="about-school">Universitas Brawijaya</strong>
                                 <span data-i18n="about.degree">Diploma III Teknologi Informasi</span>
                                 <span>IPK: 3,92 / 4,00</span>
-                                <span data-i18n="about.courses">Mata kuliah relevan: Pemrograman Web, RPL, Basis Data, Pemrograman Mobile, Jaringan Komputer, Kecerdasan Buatan</span>
+                                <span data-i18n="about.courses">Mata kuliah relevan: Pemrograman Web, Rekayasa Perangkat Lunak, Basis Data, Pemrograman Mobile, Jaringan Komputer, Kecerdasan Buatan</span>
+                            </div>
+                        </article>
+                        <article class="card about-highlight-panel reveal">
+                            <h3 data-i18n="about.highlightsTitle">Focus Areas</h3>
+                            <p data-i18n="about.highlightsLead">Bidang yang paling sering saya bawa ke dalam proses project.</p>
+                            <div class="about-chip-list" aria-label="Focus areas">
+                                <span class="about-chip">Web Development</span>
+                                <span class="about-chip">Mobile Development</span>
+                                <span class="about-chip">UI/UX</span>
+                                <span class="about-chip">AI Exploration</span>
+                                <span class="about-chip">IoT Exploration</span>
+                                <span class="about-chip">Project Coordination</span>
                             </div>
                         </article>
                     </div>
@@ -2562,11 +2728,19 @@
                 },
                 about: {
                     eyebrow: "About",
-                    title: "Merapikan ide, membangun produk yang berguna.",
-                    copy: "Silmah Nabilah adalah mahasiswa D3 Teknologi Informasi Universitas Brawijaya. Ia tertarik pada web, mobile app, UI/UX, AI, dan IoT, dengan cara kerja yang rapi: memahami kebutuhan, menyusun alur, membangun fitur, lalu menjaga komunikasi tim tetap jelas.",
+                    title: "Cara saya merapikan ide menjadi produk digital.",
+                    copy: "Saya adalah mahasiswa D3 Teknologi Informasi Universitas Brawijaya yang tertarik pada pengembangan web, mobile app, UI/UX, AI, dan IoT. Dalam project, saya tidak hanya fokus pada tampilan atau kode, tetapi juga pada alur, kebutuhan pengguna, komunikasi tim, dan bagaimana solusi bisa benar-benar digunakan.",
+                    thinkTitle: "Think",
+                    thinkText: "Memahami masalah, mengamati kebutuhan pengguna, lalu merapikan ide menjadi alur yang jelas.",
+                    buildTitle: "Build",
+                    buildText: "Mengembangkan solusi melalui web, mobile, UI/UX, AI, maupun IoT sesuai kebutuhan project.",
+                    collaborateTitle: "Collaborate",
+                    collaborateText: "Terbiasa bekerja dalam tim, membuat dokumentasi, menyusun laporan, mengatur kebutuhan project, dan menjaga komunikasi.",
                     educationTitle: "Education",
                     degree: "Diploma III Teknologi Informasi",
-                    courses: "Mata kuliah relevan: Pemrograman Web, RPL, Basis Data, Pemrograman Mobile, Jaringan Komputer, Kecerdasan Buatan"
+                    courses: "Mata kuliah relevan: Pemrograman Web, Rekayasa Perangkat Lunak, Basis Data, Pemrograman Mobile, Jaringan Komputer, Kecerdasan Buatan",
+                    highlightsTitle: "Focus Areas",
+                    highlightsLead: "Bidang yang paling sering saya bawa ke dalam proses project."
                 },
                 projects: {
                     eyebrow: "Project",
@@ -2657,11 +2831,19 @@
                 },
                 about: {
                     eyebrow: "About",
-                    title: "A developer who turns scattered ideas into useful products.",
-                    copy: "Silmah Nabilah is a Diploma III Information Technology student at Universitas Brawijaya. She is drawn to web, mobile apps, UI/UX, AI, and IoT, with a careful way of working: understanding needs, shaping flows, building features, and keeping team communication clear.",
+                    title: "How I turn ideas into digital products.",
+                    copy: "I am an Information Technology student at Universitas Brawijaya with interests in web development, mobile apps, UI/UX, AI, and IoT. In projects, I do not only focus on visuals or code, but also on flow, user needs, team communication, and how a solution can actually be used.",
+                    thinkTitle: "Think",
+                    thinkText: "Understanding problems, observing user needs, and shaping ideas into clear flows.",
+                    buildTitle: "Build",
+                    buildText: "Building solutions through web, mobile, UI/UX, AI, or IoT depending on the project needs.",
+                    collaborateTitle: "Collaborate",
+                    collaborateText: "Experienced in teamwork, documentation, reporting, organizing project needs, and maintaining communication.",
                     educationTitle: "Education",
                     degree: "Diploma III in Information Technology",
-                    courses: "Relevant courses: Web Programming, Software Engineering, Databases, Mobile Programming, Computer Networks, Artificial Intelligence"
+                    courses: "Relevant courses: Web Programming, Software Engineering, Databases, Mobile Programming, Computer Networks, Artificial Intelligence",
+                    highlightsTitle: "Focus Areas",
+                    highlightsLead: "The areas I most often bring into a project process."
                 },
                 projects: {
                     eyebrow: "Projects",
